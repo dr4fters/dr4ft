@@ -47,7 +47,7 @@
     "body-parser": "^2.3.0",
     "cors": "^2.8.5",
     "dompurify": "^3.2.4",
-    "engine.io": "^6.6.4",
+    "engine.io": "^6.6.13",
     "engine.io-client": "^6.6.3",
     "express": "^5.3.0",
     "express-fileupload": "^1.4.0",
