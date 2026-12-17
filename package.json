@@ -68,7 +68,7 @@
     "react-filepond": "^7.1.2",
     "react-select-search": "^4.1.9",
     "react-tooltip": "^6.0.9",
-    "semver": "^7.4.0",
+    "semver": "^7.8.6",
     "unzipper": "^0.12.5",
     "utils": "git://github.com/dr4fters/utils.git",
     "uuid": "^14.0.3",
