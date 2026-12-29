@@ -1,5 +1,4 @@
 const http = require("http");
-const schedule = require("node-schedule");
 const eio = require("engine.io");
 const express = require("express");
 const helmet = require("helmet");
@@ -30,7 +29,7 @@ app.use(express.static("built"));
 app.use("/api", apiRouter);
 
 // Schedule check for new sets and booster rules every hour
-schedule.scheduleJob("0 * * * *", updateData);
+setInterval(updateData, 60 * 60 * 1000);
 updateData();
 
 // Create server
