@@ -1,7 +1,7 @@
-const schedule = require("node-schedule");
 const rooms = {};
 
-schedule.scheduleJob("0 * * * * *", () => {
+// Close expired games every minute
+setInterval(() => {
   const now = Date.now();
   Object.values(rooms)
     .forEach((game) => {
@@ -9,9 +9,10 @@ schedule.scheduleJob("0 * * * * *", () => {
         game.kill("game over");
       }
     });
-});
+}, 60 * 1000);
 
-schedule.scheduleJob("* * * * * *", () => {
+// Tick down pick timers every second
+setInterval(() => {
   Object.values(rooms)
     .forEach(({round, players}) => {
       if (round < 1) {
@@ -22,7 +23,7 @@ schedule.scheduleJob("* * * * * *", () => {
           player.handleTimeout();
       });
     });
-});
+}, 1000);
 
 module.exports = {
   add: (roomId, room) => rooms[roomId] = room,
